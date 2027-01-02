@@ -1,181 +1,327 @@
-body{
-   background-image:
-  radial-gradient(circle at top left, rgba(1, 2, 27, 0.7), transparent 20%),
-  url('../img2.jfif');
-    background-size: cover;
-    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
-    margin: 0;
-      
-}
-.logo{
-    font-size: 20px;
+* {
+  box-sizing: border-box;
 }
 
-.navbar{
-display: flex;
-    justify-content: space-between;
-    background-image: linear-gradient(to right, rgb(1, 1, 47), rgb(3, 64, 64));
-    align-items: center;
-padding: 10px 20px;
-    color:white;
-     border-shadow: 0px 4px 4px rgba(1, 11, 10, 0.25);
-
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-.nav-links{
-    display:flex;
-    gap: 20px;
-    list-style: none;
-    color: white;
+body {
+  margin: 0;
+  background-color: #1b120c;
+  color: aliceblue;
+  font-size: clamp(1rem, 0.8rem + 1.2vw, 1.4rem);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
-h1{
-    font-size: 80%;
-    font-family: Arial, Helvetica, sans-serif;
+/* Fixed background that also works on phones */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+              url("../IMAGES/648096202661976214.jfif") center / cover no-repeat;
 }
 
-h1,h2,p{
-    color: white;
-}
-
-button{
-    padding-bottom: 10px;
-    padding-right: 5px;
-    padding-left: 5px;
-    padding-top: 10px;
-   margin: 15px;
-   color: white;
-   border-radius: 20px;
-   background-color: #06153d;
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
 }
 
 a {
-    text-decoration: none;
-    color: white;
+  color: burlywood;
+  text-decoration: none;
 }
 
-                                                                 /* Contact page styles */
-.contact-container {
-    display: flex;
+h2 {
+  color: burlywood;
+  text-align: left;
+  margin: 2rem 0 0.75rem;
+}
 
-    align-items: flex -start;
-    gap: 200px;
-  }
-  .contact-info {
-    display: flex;
-    flex-direction: column;
-    margin-left: 5px;
-    text-align: left;
-  }
-  .contact-form-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #f9f9f9;
-    padding: 50px;
-    border-radius: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.8);
-  }
+/* ---------- navbar ---------- */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem;
+}
 
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    max-width: 400px;
-  }
-  .contact-form input,
-  .contact-form textarea,
-  .contact-form button {
-    display: flex;
-    padding: 15px;
-    width: 300px;
-    border: 1px solid #ccc;
-    font: inherit;
-  }
+.logo {
+  margin-right: auto;
+  font-weight: bold;
+  color: burlywood;
+}
 
-                                                        /* About page styles */
+.btn {
+  display: inline-block;
+  background-color: rgb(237, 184, 9);
+  color: #000;
+  padding: 4px 14px;
+  border-radius: 5px;
+  font-weight: bold;
+  line-height: 1.5;
+}
 
-  .about-container{
-    display: flex;
-    flex-direction: column;
-    align-items: left;
-    justify-content: center;
-    text-align: left;
-    gap: 20px;
-    background-color: #b2d9eb;
-    border-radius: 30px;
-  }
-.about-building{
-    display: flex;
-    gap: 150px;
-    border-radius: 30px;
-  }
+/* ---------- title ---------- */
+.page-title {
+  color: rgb(192, 91, 7);
+  text-align: center;
+  font-family: cursive;
+  font-size: clamp(2rem, 8vw, 3rem);
+  margin: 0.5rem 0;
+}
 
-  .about-skills{
-    display: flex;
-    flex-direction: column;
-    background-color: #a4b9c3;
-    border-radius: 30px;
-    align-items: flex-start;
-    gap: 20px;
-  }
-  
-  .about-approach{
-    display: flex;
-    flex-direction: column;
-    background-color: #a4b9c3;
-    border-radius: 30px;
-    align-items: flex-start;
-    gap: 20px;
-  }
+.tagline {
+  text-align: center;
+}
 
-                                                              /* Learning page styles */
+/* ---------- menu sections (breakfast, lunch, dessert) ---------- */
+.menu-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+}
 
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 340px;
+}
 
-.learning-roadmap {
-    display: flex;
-    gap: 20px;
-    flex-wrap: nowrap;
-    flex: 1;
-    margin-top: 30px;
+.menu-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+
+.scroll-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+}
+
+.scroll-row img {
+  flex: 0 0 260px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  scroll-snap-align: start;
+}
+
+/* ---------- about us ---------- */
+.skill-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: stretch;
 }
 
 .skill-card {
-    background: #0b203a;
-    border: 1px solid #00d9ff;
-    border-radius: 12px;
-    padding: 25px;
-    min-width: 200px;
-    flex:1;
-    transition: 0.3s;
+  flex: 1 1 250px;
+  background: blanchedalmond;
+  color: #1b1b3a;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.skill-card h3 {
-    color: #00d9ff;
+.skill-card p {
+  margin: 0;
 }
 
 .skill-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 0 15px #00d9ff55;
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
 }
 
-.learning-milestones {
-    display: flex;
+/* ---------- orders ---------- */
+.orders {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.reachout {
+  flex: 1 1 300px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.chef {
+  flex: 0 1 380px;
+}
+
+.chef img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  border-radius: 60px;
+  box-shadow: 0 10px 30px rgba(23, 2, 2, 0.3);
+}
+
+.fly-in {
+  animation: flyInLeft 1s ease-out;
+}
+
+@keyframes flyInLeft {
+  from {
+    transform: translateX(-100vw);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fly-in { animation: none; }
+  .skill-card { transition: none; }
+}
+
+/* ---------- footer ---------- */
+footer {
+  background-color: bisque;
+  color: black;
+  padding: 1.5rem 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+footer a {
+  color: blue;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+footer ul {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+address {
+  font-style: normal;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+/* ---------- contact page (contact.html) ---------- */
+#contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+#contact > h2 {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.intro,
+.contact-form {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+}
+
+/* ---------- phones and small tablets ---------- */
+@media (max-width: 700px) {
+  .menu-row,
+  .orders {
     flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-    background-color: #010b18;
-    border-radius: 10px;
+    align-items: stretch;
+  }
+
+  .menu-list {
+    flex: none;
+    width: 100%;
+  }
+
+  .scroll-row {
+    flex: none;
+    width: 100%;
+  }
+
+  .scroll-row img {
+    flex-basis: 75%;
+    height: 200px;
+  }
+
+  .chef {
+    flex: none;
+    width: 100%;
+    max-width: 420px;
+    align-self: center;
+  }
 }
 
-.learning-mt{
-    display: flex;
-    flex-direction: column;
+/*--------------------contact page---------------*/
+h3 {
+  color: burlywood;
+  margin: 0 0 0.25rem;
+}
 
+.intro article {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
 }
-.learning-milestones,{
-    display: flex;
+
+.intro article p {
+  margin: 0;
 }
-.learning-road{
-    display: flex;
+
+.contact-form button {
+  background-color: rgb(237, 184, 9);
+  color: #000;
+  border: none;
+  padding: 0.7rem;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
 }
